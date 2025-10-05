@@ -149,7 +149,6 @@
         </div>
 
         <!-- Main Content -->
-        <!-- Main Content -->
         <div class="content-wrapper" style="margin-left: 260px; padding: 20px;">
             <div class="row">
 
@@ -185,89 +184,143 @@
                 </div>
 
                 <!-- Grafik Transaksi Harian -->
-                <div class=div style="width: 1000px; max-width: 100%; margin-left: 0px;">
-                    <div class="col-12">
-                        <div class="box">
-                            <div class="box-header with-border">
-                                <h3 class="box-title">Grafik Transaksi Harian</h3>
-                            </div>
-                            <div class="box-body">
-                                <canvas id="transaksiChart" height="120"></canvas>
+                <div class="content-wrapper" style="margin-left: -10px; padding: 20px;">
+                    <div class="row">
+                        <div class="col-12" style="width: 1000px; max-width: 100%;">
+                            <div class="box">
+                                <div class="box-header with-border d-flex justify-content-between align-items-center">
+                                    <h3 class="box-title">Grafik Transaksi Harian</h3>
+                                    <div>
+                                        <label for="maxLimit" class="me-2">Batas Maksimum:</label>
+                                        <input type="number" id="maxLimit" class="form-control d-inline-block" style="width:180px;">
+                                    </div>
+                                </div>
+                                <div class="box-body">
+                                    <canvas id="transaksiChart" height="500"></canvas>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-        </div>
-    </div>
-    </div>
+                <!-- Footer -->
+                <footer class="main-footer" style="clear: both; padding: 15px 20px; background: #f8f9fa; border-top: 1px solid #dee2e6;">
+                    <div class="pull-right d-none d-sm-inline-block" style="margin-right: 20px;">
+                        <ul class="nav nav-primary nav-dotted nav-dot-separated justify-content-center justify-content-md-end">
+                            <li class="nav-item"><a class="nav-link" href="javascript:void(0)">FAQ</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#">Purchase Now</a></li>
+                        </ul>
+                    </div>
+                    <span>&copy; 2021 <a href="https://www.multipurposethemes.com/">Multipurpose Themes</a>. All Rights Reserved.</span>
+                </footer>
 
-    <!-- Footer -->
-    <footer class="main-footer" style="clear: both; padding: 15px 20px; background: #f8f9fa; border-top: 1px solid #dee2e6;">
-        <div class="pull-right d-none d-sm-inline-block" style="margin-right: 20px;">
-            <ul class="nav nav-primary nav-dotted nav-dot-separated justify-content-center justify-content-md-end">
-                <li class="nav-item"><a class="nav-link" href="javascript:void(0)">FAQ</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">Purchase Now</a></li>
-            </ul>
-        </div>
-        <span>&copy; 2021 <a href="https://www.multipurposethemes.com/">Multipurpose Themes</a>. All Rights Reserved.</span>
-    </footer>
+                <!-- Vendor JS -->
+                <script src="<?= base_url('pako/main-horizontal/js/vendors.min.js') ?>"></script>
+                <script src="<?= base_url('pako/main-horizontal/js/pages/chat-popup.js') ?>"></script>
+                <script src="<?= base_url('pako/assets/icons/feather-icons/feather.min.js') ?>"></script>
+                <script src="<?= base_url('pako/assets/vendor_plugins/iCheck/icheck.js') ?>"></script>
+                <script src="<?= base_url('pako/assets/vendor_plugins/bootstrap-wysihtml5/bootstrap3-wysihtml5.all.min.js') ?>"></script>
+                <script src="<?= base_url('pako/main-horizontal/js/pages/mailbox.js') ?>"></script>
+                <script src="<?= base_url('pako/main-horizontal/js/pages/form-compose.js') ?>"></script>
+                <script src="<?= base_url('pako/main-horizontal/js/jquery.smartmenus.js') ?>"></script>
+                <script src="<?= base_url('pako/main-horizontal/js/menus.js') ?>"></script>
+                <script src="<?= base_url('pako/main-horizontal/js/template.js') ?>"></script>
 
-    <!-- Vendor JS -->
-    <script src="<?= base_url('pako/main-horizontal/js/vendors.min.js') ?>"></script>
-    <script src="<?= base_url('pako/main-horizontal/js/pages/chat-popup.js') ?>"></script>
-    <script src="<?= base_url('pako/assets/icons/feather-icons/feather.min.js') ?>"></script>
-    <script src="<?= base_url('pako/assets/vendor_plugins/iCheck/icheck.js') ?>"></script>
-    <script src="<?= base_url('pako/assets/vendor_plugins/bootstrap-wysihtml5/bootstrap3-wysihtml5.all.min.js') ?>"></script>
-    <script src="<?= base_url('pako/main-horizontal/js/pages/mailbox.js') ?>"></script>
-    <script src="<?= base_url('pako/main-horizontal/js/pages/form-compose.js') ?>"></script>
+                <!-- ChartJS -->
+                <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <!-- EduAdmin App -->
-    <script src="<?= base_url('pako/main-horizontal/js/jquery.smartmenus.js') ?>"></script>
-    <script src="<?= base_url('pako/main-horizontal/js/menus.js') ?>"></script>
-    <script src="<?= base_url('pako/main-horizontal/js/template.js') ?>"></script>
+                <script>
+                    const tanggalHarian = <?= json_encode($tanggal_harian ?? []); ?>;
+                    const totalHarian = <?= json_encode($total_harian ?? []); ?>;
 
-    <!-- ChartJS -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script>
-        const ctx = document.getElementById('transaksiChart').getContext('2d');
+                    const savedMaxLimit = localStorage.getItem('maxLimit');
+                    const maxLimitInput = document.getElementById('maxLimit');
+                    // Menggunakan let agar bisa diubah
+                    let batasMaksimum = savedMaxLimit ? parseFloat(savedMaxLimit) : 20000000; 
+                    maxLimitInput.value = batasMaksimum;
 
-        const tanggalHarian = <?= json_encode($tanggal_harian ?? []); ?>;
-        const totalHarian = <?= json_encode($total_harian ?? []); ?>;
+                    const ctx = document.getElementById('transaksiChart').getContext('2d');
+                    let transaksiChart; // Deklarasi variabel chart
 
-        const barColors = totalHarian.map(value => value >= 3000000000 ? 'rgba(255, 0, 0, 0.6)' : 'rgba(54, 162, 235, 0.6)');
-        const borderColors = totalHarian.map(value => value >= 3000000000 ? 'rgba(255, 0, 0, 1)' : 'rgba(54, 162, 235, 1)');
+                    function createOrUpdateChart() {
+                        // 1. Hitung nilai maksimum dari data agar tahu tinggi maksimum grafik
+                        const maxData = Math.max(...totalHarian, batasMaksimum);
+                        // Targetkan sekitar 15 garis Y untuk resolusi yang lebih baik.
+                        const targetSteps = 15; 
+                        const stepSize = Math.ceil(maxData / targetSteps);
+                        const finalStepSize = Math.max(1, stepSize); // Minimal 1
 
-        const transaksiChart = new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: tanggalHarian,
-                datasets: [{
-                    label: 'Total Nominal Transaksi',
-                    data: totalHarian,
-                    backgroundColor: barColors,
-                    borderColor: borderColors,
-                    borderWidth: 1
-                }]
-            },
-            options: {
-                responsive: true,
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        ticks: {
-                            callback: function(value) {
-                                return 'Rp ' + value.toLocaleString();
+                        const dataConfig = {
+                            labels: tanggalHarian,
+                            datasets: [{
+                                label: 'Total Nominal Transaksi',
+                                data: totalHarian,
+                                backgroundColor: totalHarian.map(v => v >= batasMaksimum ? 'rgba(255, 0, 0, 0.6)' : 'rgba(54, 162, 235, 0.6)'),
+                                borderColor: totalHarian.map(v => v >= batasMaksimum ? 'rgba(255, 0, 0, 1)' : 'rgba(54, 162, 235, 1)'),
+                                borderWidth: 1
+                            }]
+                        };
+
+                        const optionsConfig = {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    // ✅ PERBAIKAN: Tetapkan nilai Max secara eksplisit
+                                    max: maxData, 
+                                    ticks: {
+                                        // ✅ PERBAIKAN: Tetapkan stepSize hasil perhitungan
+                                        stepSize: finalStepSize, 
+                                        callback: function(value) {
+                                            // Hanya tampilkan label untuk tick yang ada
+                                            return 'Rp ' + value.toLocaleString('id-ID');
+                                        }
+                                    },
+                                    grid: {
+                                        color: 'rgba(180, 180, 180, 0.3)',
+                                        drawBorder: true,
+                                        lineWidth: 1
+                                    }
+                                }
+                            },
+                            plugins: {
+                                legend: {
+                                    display: true,
+                                    position: 'top'
+                                }
                             }
+                        };
+                        
+                        // Cek apakah chart sudah ada
+                        if (transaksiChart) {
+                            // Update data dan options
+                            transaksiChart.data = dataConfig;
+                            transaksiChart.options = optionsConfig;
+                            transaksiChart.update();
+                        } else {
+                            // Buat chart baru jika belum ada
+                            transaksiChart = new Chart(ctx, {
+                                type: 'bar',
+                                data: dataConfig,
+                                options: optionsConfig
+                            });
                         }
                     }
-                }
-            }
-        });
-    </script>
 
-    </div>
+                    // Panggil fungsi untuk inisialisasi chart
+                    createOrUpdateChart(); 
+                    
+                    // Update warna & batas maksimum secara dinamis
+                    maxLimitInput.addEventListener('input', function() {
+                        batasMaksimum = parseFloat(this.value);
+                        localStorage.setItem('maxLimit', batasMaksimum);
+
+                        // Panggil fungsi update
+                        createOrUpdateChart();
+                    });
+                </script>
+            </div>
 </body>
 
 </html>
